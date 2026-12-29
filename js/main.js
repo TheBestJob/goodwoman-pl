@@ -8,6 +8,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Dropdown on mobile
+  document.querySelectorAll('.dropdown > a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        link.parentElement.classList.toggle('active');
+      }
+    });
+  });
+
   // Cart placeholder
   let count = 0;
   document.querySelectorAll('.add-to-cart').forEach(btn => {
